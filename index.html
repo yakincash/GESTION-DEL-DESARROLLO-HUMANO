@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trabajo Intergeneracional: Estrategias y Guía</title>
+  <meta name="description" content="Página con estrategias prácticas para promover el trabajo intergeneracional en organizaciones y aulas. Incluye plan de implementación, recursos y métricas." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient { background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%); }
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.7); }
+  </style>
+</head>
+<body class="antialiased text-slate-800">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#inicio" class="font-bold text-lg tracking-tight">InterGenera</a>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="#estrategias" class="hover:text-sky-700">Estrategias</a>
+        <a href="#plan" class="hover:text-sky-700">Plan 90 días</a>
+        <a href="#talleres" class="hover:text-sky-700">Talleres</a>
+        <a href="#metricas" class="hover:text-sky-700">Métricas</a>
+        <a href="#recursos" class="hover:text-sky-700">Recursos</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden inline-flex items-center p-2 rounded-lg border">
+        <span class="sr-only">Abrir menú</span>
+        <!-- Icono hamburguesa -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden px-6 pb-4 space-y-2 text-sm">
+      <a href="#estrategias" class="block">Estrategias</a>
+      <a href="#plan" class="block">Plan 90 días</a>
+      <a href="#talleres" class="block">Talleres</a>
+      <a href="#metricas" class="block">Métricas</a>
+      <a href="#recursos" class="block">Recursos</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="gradient text-white">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Trabajo intergeneracional
+          <span class="block text-white/90">Conecta saberes, multiplica impacto</span></h1>
+        <p class="mt-5 text-white/90 text-lg">Una guía práctica para diseñar iniciativas donde conviven y colaboran distintas generaciones, con acciones listas para aplicar en tu organización o aula.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#estrategias" class="px-5 py-3 rounded-xl bg-white text-slate-900 font-semibold shadow hover:shadow-md">Ver estrategias</a>
+          <a href="#plan" class="px-5 py-3 rounded-xl border border-white/70 font-semibold hover:bg-white/10">Plan de 90 días</a>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-6 shadow-xl">
+        <h2 class="font-semibold text-xl mb-3">Beneficios clave</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-800">
+          <li class="p-4 bg-white/80 rounded-2xl">Innovación por diversidad de perspectivas</li>
+          <li class="p-4 bg-white/80 rounded-2xl">Transferencia ágil de conocimientos</li>
+          <li class="p-4 bg-white/80 rounded-2xl">Mejora del clima y sentido de pertenencia</li>
+          <li class="p-4 bg-white/80 rounded-2xl">Desarrollo de liderazgo y mentoring</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRATEGIAS -->
+  <section id="estrategias" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-10 flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Estrategias accionables</h2>
+          <p class="text-slate-600 mt-2">Selecciona y combina según tu contexto. Cada tarjeta sugiere objetivo, dinámica y tips de facilitación.</p>
+        </div>
+        <div class="hidden md:flex items-center gap-3">
+          <input id="search" type="search" placeholder="Buscar…" class="px-4 py-2 rounded-xl border w-60" />
+        </div>
+      </div>
+
+      <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjeta plantilla -->
+      </div>
+
+      <template id="cardTemplate">
+        <article class="group rounded-3xl border hover:shadow-lg transition overflow-hidden bg-white flex flex-col">
+          <div class="p-5 flex-1">
+            <div class="flex items-center gap-2 text-sky-700 text-xs font-bold uppercase tracking-wide">
+              <span class="badge"></span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold title"></h3>
+            <p class="mt-2 text-slate-600 desc"></p>
+            <ul class="mt-4 text-sm space-y-2 list-disc pl-5 goals"></ul>
+          </div>
+          <div class="px-5 py-4 bg-slate-50 text-sm flex flex-wrap gap-2 border-t">
+            <span class="px-2 py-1 rounded-full bg-slate-200/70 tag"></span>
+          </div>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <!-- PLAN 90 DÍAS -->
+  <section id="plan" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold">Plan de implementación en 90 días</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border">
+          <h3 class="font-bold text-lg">Días 1–30 · Diagnóstico</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Mapa generacional y de habilidades.</li>
+            <li>Encuesta de expectativas y fricciones.</li>
+            <li>Definir 2–3 retos transversales.</li>
+            <li>Seleccionar facilitadores y sponsors.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border">
+          <h3 class="font-bold text-lg">Días 31–60 · Pilotos</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Parejas de <em>mentoría inversa</em> (bi-direccional).</li>
+            <li>Equipo mixto por reto con <em>sprints</em> de 2 semanas.</li>
+            <li>Taller de sesgos generacionales y comunicación.</li>
+            <li>Canales y normas de colaboración digital.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border">
+          <h3 class="font-bold text-lg">Días 61–90 · Escalamiento</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Mostrar resultados y aprendizajes (demo day).</li>
+            <li>Formalizar comunidades de práctica.</li>
+            <li>Integrar métricas en OKRs / PEI.</li>
+            <li>Plan anual y presupuesto.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TALLERES -->
+  <section id="talleres" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold">Talleres y dinámicas recomendadas</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold text-lg">Mapa de saberes</h3>
+          <p class="text-slate-600 mt-2">Personas de distintas generaciones listan habilidades que ofrecen y que desean aprender; se conectan en un mural común para crear rutas de intercambio.</p>
+          <p class="mt-3 text-sm"><span class="font-semibold">Materiales:</span> Notas adhesivas o tablero digital. <span class="font-semibold">Tiempo:</span> 60–90 min.</p>
+        </div>
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold text-lg">Historias que nos mueven</h3>
+          <p class="text-slate-600 mt-2">Sesión de <em>storytelling</em> donde cada quien comparte un caso de éxito/fracaso y lecciones; se identifican patrones y principios comunes.</p>
+          <p class="mt-3 text-sm"><span class="font-semibold">Materiales:</span> Tarjetas y timer. <span class="font-semibold">Tiempo:</span> 60 min.</p>
+        </div>
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold text-lg">Laboratorio de herramientas</h3>
+          <p class="text-slate-600 mt-2">Parejas intergeneracionales prueban apps (p. ej. gestión de proyectos, IA) y documentan <em>tips</em> en guías rápidas.</p>
+          <p class="mt-3 text-sm"><span class="font-semibold">Materiales:</span> Dispositivos y tablero compartido. <span class="font-semibold">Tiempo:</span> 90 min.</p>
+        </div>
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold text-lg">Sombra de rol (Job shadowing)</h3>
+          <p class="text-slate-600 mt-2">Durante 1 día, miembros de distintas generaciones observan tareas críticas de otra área y registran oportunidades de mejora conjunta.</p>
+          <p class="mt-3 text-sm"><span class="font-semibold">Materiales:</span> Lista de chequeo. <span class="font-semibold">Tiempo:</span> 1 jornada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTRICAS -->
+  <section id="metricas" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold">Métricas para evaluar impacto</h2>
+      <div class="mt-8 grid lg:grid-cols-3 gap-6">
+        <div class="rounded-3xl border bg-white p-6">
+          <h3 class="font-bold">Colaboración y aprendizaje</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Índice de intercambio de conocimientos (nº sesiones, guías creadas).</li>
+            <li>Encuesta de aprendizaje percibido y pertenencia.</li>
+            <li>Participación en comunidades de práctica.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border bg-white p-6">
+          <h3 class="font-bold">Rendimiento e innovación</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Tiempo a solución de retos priorizados.</li>
+            <li>Nº de mejoras/prototipos implementados.</li>
+            <li>Impacto en OKRs/indicadores del área.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border bg-white p-6">
+          <h3 class="font-bold">Inclusión y retención</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Reducción de fricciones reportadas.</li>
+            <li>Tasa de rotación voluntaria por cohorte.</li>
+            <li>Índice de satisfacción intergeneracional.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold">Recursos y plantillas</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold">Checklist de preparación</h3>
+          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+            <li>Objetivo claro y patrocinio directivo.</li>
+            <li>Facilitador/a y normas de colaboración.</li>
+            <li>Agenda, herramientas y accesibilidad.</li>
+            <li>Métricas y seguimiento definido.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border p-6 bg-white">
+          <h3 class="font-bold">Sugerencias para usar en Canva</h3>
+          <ol class="mt-3 list-decimal pl-5 space-y-2 text-slate-700">
+            <li>Busca un <em>kit de marca</em> con 2–3 colores (p. ej., azul, morado, neutros).</li>
+            <li>Crea una portada, secciones y tarjetas reutilizables (usa cuadrículas y componentes).</li>
+            <li>Convierte cada estrategia en una tarjeta con icono y bullets.</li>
+            <li>Exporta como sitio web o presentación para compartir.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#estrategias" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-semibold shadow hover:shadow-md">Explorar estrategias</a>
+        <a href="#plan" class="px-5 py-3 rounded-xl border font-semibold hover:bg-slate-50">Iniciar plan 90 días</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 border-t">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <p>© <span id="year"></span> InterGenera · Trabajo intergeneracional</p>
+      <div class="flex gap-4">
+        <a href="#inicio" class="hover:text-sky-700">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Datos de estrategias (editables)
+    const DATA = [
+      {
+        badge: 'Mentoría inversa',
+        title: 'Mentoría bidireccional 1:1',
+        desc: 'Parejas de distintas generaciones comparten habilidades (digitales, de negocio, contexto histórico).',
+        goals: [
+          'Emparejar por intereses y metas, no por edad.',
+          'Sesiones quincenales con micro-retos.',
+          'Bitácora compartida con acuerdos y aprendizajes.'
+        ],
+        tag: 'Relación continua'
+      },
+      {
+        badge: 'Equipos mixtos',
+        title: 'Sprints intergeneracionales',
+        desc: 'Resolver retos reales en equipos con edades y roles variados.',
+        goals: [
+          'Definir dueño del problema y criterios de éxito.',
+          'Roles rotativos: facilitación, documentación, demo.',
+          'Retro semanal y demo cada 2 semanas.'
+        ],
+        tag: 'Entrega de valor'
+      },
+      {
+        badge: 'Storytelling',
+        title: 'Historias cruzadas',
+        desc: 'Sesiones donde se comparten casos y lecciones para derribar estereotipos.',
+        goals: [
+          'Formato 5-5-5: 5 min historia, 5 preguntas, 5 lecciones.',
+          'Guía de escucha activa y curiosidad.',
+          'Registro de principios aplicables.'
+        ],
+        tag: 'Cultura'
+      },
+      {
+        badge: 'Job shadowing',
+        title: 'Sombra de rol',
+        desc: 'Observar funciones críticas de otra área y proponer mejoras conjuntas.',
+        goals: [
+          'Definir objetivos de observación y checklists.',
+          'Compartir hallazgos en retro cruzada.',
+          'Plan de pequeñas mejoras (quick wins).'
+        ],
+        tag: 'Aprendizaje en el puesto'
+      },
+      {
+        badge: 'Comunidades',
+        title: 'Comunidades de práctica',
+        desc: 'Espacios recurrentes para aprender y documentar estándares útiles para todas las edades.',
+        goals: [
+          'Cadencia mensual con rotación de ponentes.',
+          'Repositorio de guías y tutoriales.',
+          'Métricas de participación y valor.'
+        ],
+        tag: 'Escalamiento'
+      },
+      {
+        badge: 'Cohab. digital',
+        title: 'Protocolo de comunicación',
+        desc: 'Acordar normas inclusivas para correo, chat, reuniones e híbrido.',
+        goals: [
+          'Canales por propósito (informar, decidir, crear).',
+          'Guía de accesibilidad y lenguaje claro.',
+          'Ventanas de foco sin notificaciones.'
+        ],
+        tag: 'Normas del juego'
+      },
+      {
+        badge: 'Co-diseño',
+        title: 'Laboratorio intergeneracional',
+        desc: 'Diseño y prueba de prototipos con participación de diversas edades.',
+        goals: [
+          'Mapa de actores y necesidades.',
+          'Prototipos de baja fidelidad.',
+          'Test con usuarios de distintas cohortes.'
+        ],
+        tag: 'Innovación'
+      },
+      {
+        badge: 'Onboarding',
+        title: 'Doble apadrinamiento',
+        desc: 'Cada persona nueva tiene un padrino sénior y uno júnior para acelerar integración.',
+        goals: [
+          'Agenda de 30-60-90 días.',
+          'Ruta de aprendizaje y red de apoyo.',
+          'Revisión de hitos quincenal.'
+        ],
+        tag: 'Integración'
+      },
+      {
+        badge: 'IA y herramientas',
+        title: 'Clínicas de tecnología',
+        desc: 'Sesiones cortas para adoptar herramientas digitales e IA con seguridad y sentido.',
+        goals: [
+          'Casos de uso priorizados por valor.',
+          'Guías paso a paso y ética de uso.',
+          'Medir adopción y ahorros de tiempo.'
+        ],
+        tag: 'Adopción digital'
+      }
+    ];
+
+    // Render tarjetas
+    const list = document.getElementById('cards');
+    const tpl = document.getElementById('cardTemplate');
+    DATA.forEach(item => {
+      const node = tpl.content.cloneNode(true);
+      node.querySelector('.badge').textContent = item.badge;
+      node.querySelector('.title').textContent = item.title;
+      node.querySelector('.desc').textContent = item.desc;
+      const goals = node.querySelector('.goals');
+      item.goals.forEach(g => {
+        const li = document.createElement('li');
+        li.textContent = g;
+        goals.appendChild(li);
+      });
+      node.querySelector('.tag').textContent = item.tag;
+      list.appendChild(node);
+    });
+
+    // Búsqueda simple
+    const input = document.getElementById('search');
+    if (input) {
+      input.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        [...list.children].forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = text.includes(q) ? '' : 'none';
+        });
+      });
+    }
+
+    // Menú móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
